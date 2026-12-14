@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Hello, World! — Jingle Bells</title>
+<link rel="stylesheet" href="https://googleapis.com">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    font-family: sans-serif;
+    user-select: none;
+  }
+
+  /* Стартовая заставка для обхода блокировки автозвука */
+  #welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 32, 39, 0.92);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+  }
+
+  #welcome-overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .start-btn {
+    padding: 18px 36px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(45deg, #ff1744, #ff9100);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 23, 68, 0.7);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .start-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 35px rgba(255, 145, 0, 0.9);
+  }
+
+  /* Кнопка управления звуком в углу */
+  #sound-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: background 0.2s;
+    display: none;
+  }
+
+  #sound-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  /* Контейнер для снега */
+  #snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    color: white;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(105vh) rotate(360deg);
+    }
+  }
+
+  /* Главная сцена */
+  .scene {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  }
+
+  /* Вращающийся хоровод */
+  .round-dance {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    animation: rotation 18s infinite linear;
+  }
+
+  @keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .person {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 60px;
+    margin-left: -20px;
+    margin-top: -30px;
+  }
+
+  .tree {
+    position: relative;
+    z-index: 2;
+    width: 200px;
+    height: 240px;
+  }
+
+  /* Текст Hello, World! */
+  .centered {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    text-align: center;
+    width: 100%;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 42px;
+    color: #ff4081;
+    text-shadow: 0 0 10px #fff, 0 0 20px #ff0055, 2px 2px 4px #000;
+  }
+
+  /* Заголовок Happy New Year */
+  #demo {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Sofia", cursive, sans-serif;
+    font-size: 46px;
+    color: #ffd700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 2px 2px 5px #000;
+    z-index: 15;
+    margin: 0;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Аудиоплеер с вашей мелодией -->
+  <audio id="bg-music" src="jingle_bells.mp3" loop></audio>
+
+  <!-- Стартовый экран -->
+  <div id="welcome-overlay">
+    <button class="start-btn" onclick="openCard()">🎄 Открыть поздравление</button>
+  </div>
+
+  <!-- Кнопка звука -->
+  <button id="sound-toggle" onclick="toggleSound()">🔊 Музыка: ВКЛ</button>
+
+  <div id="snow-container"></div>
+  <p id="demo"></p>
+
+  <div class="scene" id="hello_image">
+    <div class="round-dance" id="chorovod"></div>
+
+    <svg class="tree" viewBox="0 0 200 240">
+      <rect x="85" y="190" width="30" height="40" fill="#5d4037" rx="4"/>
+      <polygon points="100,20 30,100 170,100" fill="#1b5e20"/>
+      <polygon points="100,60 20,150 180,150" fill="#2e7d32"/>
+      <polygon points="100,105 10,200 190,200" fill="#388e3c"/>
+      <polygon points="100,5 106,20 122,20 109,30 114,45 100,36 86,45 91,30 78,20 94,20" fill="#ffd700"/>
+      <circle cx="80" cy="85" r="6" fill="#ff1744"/>
+      <circle cx="120" cy="90" r="6" fill="#00e5ff"/>
+      <circle cx="65" cy="135" r="7" fill="#ffea00"/>
+      <circle cx="135" cy="130" r="7" fill="#d500f9"/>
+      <circle cx="100" cy="120" r="6" fill="#ff9100"/>
+      <circle cx="50" cy="185" r="8" fill="#00e676"/>
+      <circle cx="100" cy="175" r="8" fill="#ff1744"/>
+      <circle cx="150" cy="185" r="8" fill="#2979ff"/>
+    </svg>
+
+    <div class="centered">
+      <h1>Hello, World !</h1>
+    </div>
+  </div>
+
+<script>
+  const music = document.getElementById('bg-music');
+  const overlay = document.getElementById('welcome-overlay');
+  const soundBtn = document.getElementById('sound-toggle');
+  let isPlaying = false;
+
+  // Запуск открытки и музыки по нажатию на стартовую кнопку
+  function openCard() {
+    overlay.classList.add('hidden');
+    soundBtn.style.display = 'block';
+    document.getElementById('demo').innerHTML = 'Happy New Year!';
+    
+    music.play().then(() => {
+      isPlaying = true;
+    }).catch(err => {
+      console.log('Проверьте, что файл jingle_bells.mp3 лежит в той же папке:', err);
+      soundBtn.innerHTML = '🔇 Файл не найден';
+    });
+  }
+
+  // Переключатель звука в углу экрана
+  function toggleSound() {
+    if (isPlaying) {
+      music.pause();
+      soundBtn.innerHTML = '🔇 Музыка: ВЫКЛ';
+      isPlaying = false;
+    } else {
+      music.play();
+      soundBtn.innerHTML = '🔊 Музыка: ВКЛ';
+      isPlaying = true;
+    }
+  }
+
+  // Генерация хоровода вокруг елки
+  const chorovod = document.getElementById('chorovod');
+  const peopleCount = 12;
+  const radius = 185;
+  const colors = ['#e53935', '#1e88e5', '#fdd835', '#8e24aa', '#fb8c00', '#00acc1'];
+
+  for (let i = 0; i < peopleCount; i++) {
+    const angle = (i * 360) / peopleCount;
+    const person = document.createElement('div');
+    person.className = 'person';
+    person.style.transform = `rotate(${angle}deg) translateY(-${radius}px)`;
+    const coatColor = colors[i % colors.length];
+    
+    person.innerHTML = `
+      <svg viewBox="0 0 60 70" width="50" height="60" style="margin-left:-5px;">
+        <path d="M 2 35 Q 30 25 58 35" stroke="#ffcc80" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <polygon points="30,22 14,58 46,58" fill="${coatColor}" />
+        <circle cx="30" cy="14" r="9" fill="#ffe0b2" />
+        <path d="M 21 12 Q 30 0 39 12 Z" fill="#ffffff" />
+        <circle cx="30" cy="3" r="3" fill="#ff1744" />
+      </svg>
+    `;
+    chorovod.appendChild(person);
+  }
+
+  // Генерация снегопада
+  const snowContainer = document.getElementById('snow-container');
+  for (let i = 0; i < 60; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerHTML = '❄';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.animationDuration = (Math.random() * 4 + 3) + 's';
+    flake.style.animationDelay = Math.random() * 5 + 's';
+    flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+    flake.style.opacity = Math.random() * 0.7 + 0.3;
+    snowContainer.appendChild(flake);
+  }
+</script>
+
+</body>
+</html>
