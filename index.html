@@ -14,8 +14,7 @@
     font-family: sans-serif;
     user-select: none;
   }
-
-  /* Стартовая заставка для обхода блокировки автозвука */
+  
   #welcome-overlay {
     position: fixed;
     top: 0;
@@ -55,7 +54,6 @@
     box-shadow: 0 0 35px rgba(255, 145, 0, 0.9);
   }
 
-  /* Кнопка управления звуком в углу */
   #sound-toggle {
     position: fixed;
     top: 20px;
@@ -77,7 +75,6 @@
     background: rgba(255, 255, 255, 0.3);
   }
 
-  /* Контейнер для снега */
   #snow-container {
     position: absolute;
     top: 0;
@@ -102,7 +99,6 @@
     }
   }
 
-  /* Главная сцена */
   .scene {
     position: absolute;
     top: 52%;
@@ -116,7 +112,6 @@
     filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
   }
 
-  /* Вращающийся хоровод */
   .round-dance {
     position: absolute;
     width: 440px;
@@ -147,7 +142,6 @@
     height: 240px;
   }
 
-  /* Текст Hello, World! */
   .centered {
     position: absolute;
     top: 50%;
@@ -165,7 +159,6 @@
     text-shadow: 0 0 10px #fff, 0 0 20px #ff0055, 2px 2px 4px #000;
   }
 
-  /* Заголовок Happy New Year */
   #demo {
     position: absolute;
     top: 8%;
@@ -183,15 +176,13 @@
 </head>
 <body>
 
-  <!-- Аудиоплеер с вашей мелодией -->
   <audio id="bg-music" src="jingle_bells.mp3" loop></audio>
 
-  <!-- Стартовый экран -->
   <div id="welcome-overlay">
     <button class="start-btn" onclick="openCard()">🎄 Открыть поздравление</button>
   </div>
 
-  <!-- Кнопка звука -->
+ 
   <button id="sound-toggle" onclick="toggleSound()">🔊 Музыка: ВКЛ</button>
 
   <div id="snow-container"></div>
@@ -227,7 +218,6 @@
   const soundBtn = document.getElementById('sound-toggle');
   let isPlaying = false;
 
-  // Запуск открытки и музыки по нажатию на стартовую кнопку
   function openCard() {
     overlay.classList.add('hidden');
     soundBtn.style.display = 'block';
@@ -237,24 +227,22 @@
       isPlaying = true;
     }).catch(err => {
       console.log('Проверьте, что файл jingle_bells.mp3 лежит в той же папке:', err);
-      soundBtn.innerHTML = '🔇 Файл не найден';
+      soundBtn.innerHTML = ' Файл не найден';
     });
   }
 
-  // Переключатель звука в углу экрана
   function toggleSound() {
     if (isPlaying) {
       music.pause();
-      soundBtn.innerHTML = '🔇 Музыка: ВЫКЛ';
+      soundBtn.innerHTML = ' Музыка: ВЫКЛ';
       isPlaying = false;
     } else {
       music.play();
-      soundBtn.innerHTML = '🔊 Музыка: ВКЛ';
+      soundBtn.innerHTML = ' Музыка: ВКЛ';
       isPlaying = true;
     }
   }
 
-  // Генерация хоровода вокруг елки
   const chorovod = document.getElementById('chorovod');
   const peopleCount = 12;
   const radius = 185;
@@ -279,7 +267,6 @@
     chorovod.appendChild(person);
   }
 
-  // Генерация снегопада
   const snowContainer = document.getElementById('snow-container');
   for (let i = 0; i < 60; i++) {
     const flake = document.createElement('div');
